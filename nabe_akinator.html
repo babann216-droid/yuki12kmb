@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251f">
+<title>鍋のお店診断 🍲</title>
+<style>
+:root{--ink:#17251f;--muted:#66736b;--cream:#fbf8f0;--paper:#fffdf8;--line:#e8e2d6;--green:#345d48;--lime:#d9e7c9;--orange:#e8a36d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif}
+main{max-width:720px;margin:auto;padding:22px 17px 50px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 25px 27px;background:linear-gradient(135deg,#1d3328,#45644c);color:#fff;min-height:235px}
+.hero:after{content:"🍲";position:absolute;font-size:140px;right:8px;bottom:-24px;opacity:.22;transform:rotate(-13deg)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#d6e4d4;font-weight:700}
+h1{font-size:clamp(30px,7vw,43px);line-height:1.2;margin:14px 0 10px;letter-spacing:.02em}
+.hero p{max-width:390px;color:#e3ebe2;line-height:1.8;font-size:14px;margin:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.chip{font-size:11px;border:1px solid #ffffff55;border-radius:99px;padding:6px 10px;color:#f4f6ef}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;margin-top:17px;box-shadow:0 8px 24px #332b1710}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;font-weight:700}
+.progress{height:6px;background:#eee9df;border-radius:99px;overflow:hidden;margin:13px 0 23px}.bar{height:100%;width:0;background:var(--green);transition:width .25s}
+.kicker{color:#8b765d;font-size:11px;letter-spacing:.12em;font-weight:800}
+h2{font-size:23px;line-height:1.45;margin:8px 0 8px}
+.sub{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 13px;text-align:left;cursor:pointer;min-height:112px;color:var(--ink);transition:.15s}
+.option:hover{border-color:#829a82;transform:translateY(-1px);background:#f8fbf5}
+.option .emoji{font-size:25px;display:block;margin-bottom:8px}.option strong{display:block;font-size:14px;margin-bottom:5px}.option small{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+button{font:inherit}.textbtn{border:0;background:none;color:var(--muted);padding:10px 0;cursor:pointer;font-size:13px}
+.note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:17px}
+.result-head{text-align:center;padding:8px 0 16px}.result-emoji{font-size:42px}.result-head h2{font-size:27px}
+.result-card{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);align-items:center}
+.rank{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#edf1e7;color:var(--green);font-weight:800}
+.food{width:68px;height:68px;flex:0 0 68px;border-radius:17px;background:#f2eee4;display:grid;place-items:center;font-size:34px}
+.info{min-width:0;flex:1}.info strong{font-size:15px}.meta{font-size:11px;color:var(--muted);margin-top:4px}.why{font-size:12px;color:#4d5b51;line-height:1.5;margin-top:6px}
+.score{font-size:10px;color:#7b877e;white-space:nowrap}
+.primary{border:0;background:var(--green);color:white;border-radius:99px;padding:13px 19px;font-weight:700;cursor:pointer}
+.start-panel{padding:25px}
+.start-panel h2{margin-top:9px}
+.start-button{width:100%;margin-top:4px;padding:16px 20px;font-size:15px}
+button:focus-visible{outline:3px solid #d9a66b;outline-offset:3px}
+.option:focus-visible{outline:3px solid #829a82;outline-offset:2px}
+.secondary{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;color:var(--ink);cursor:pointer}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8b9188;font-size:10px;margin-top:20px}
+@media(max-width:520px){main{padding:14px 12px 35px}.hero{padding:25px 20px;min-height:220px}.panel{padding:19px 16px}.options{grid-template-columns:1fr}.option{min-height:86px;display:grid;grid-template-columns:35px 1fr;column-gap:9px;align-items:center}.option .emoji{grid-row:1/3;margin:0}.option strong{align-self:end}.option small{align-self:start}}
+</style>
+</head>
+<body>
+<main>
+<section id="startScreen">
+ <section class="hero">
+  <div class="eyebrow">HOT POT SELECTOR</div>
+  <h1>鍋のお店<br>診断 🍲</h1>
+  <p>4つの質問に答えて、10軒の中から今の気分に合う鍋のお店を探してみよう。</p>
+  <div class="chips"><span class="chip">QUESTION × 4</span><span class="chip">CANDIDATES × 10</span><span class="chip">所要時間 約1分</span></div>
+ </section>
+ <section class="panel start-panel">
+  <div class="kicker">LET'S FIND YOUR HOT POT</div>
+  <h2>今の気分にぴったりの鍋を探そう。</h2>
+  <p class="sub">好みを4つ選ぶだけ。最後におすすめのお店が3つ表示されるよ。</p>
+  <button class="primary start-button" id="start" type="button">診断をはじめる <span aria-hidden="true">→</span></button>
+ </section>
+</section>
+<section class="panel hidden" id="quiz">
+ <div class="topline"><span id="stepLabel">QUESTION 01 / 04</span><span id="stepPct">25%</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="kicker" id="kicker">FIRST IMPRESSION</div>
+ <h2 id="question">今食べたいのは、どんな味？</h2>
+ <p class="sub" id="description">まずは直感で。深く考えなくて大丈夫！</p>
+ <div class="options" id="options"></div>
+ <div class="actions"><button class="textbtn" id="back" type="button">← 前の質問</button><span class="note" style="margin:0">選ぶと次の質問に進むよ</span></div>
+</section>
+<section class="panel hidden" id="result">
+ <div class="result-head"><div class="result-emoji">✨🍲✨</div><div class="kicker">YOUR HOT POT MATCH</div><h2>今の気分に合いそうなのは…</h2><p class="sub">回答との相性から、候補を3つ選んだよ。</p></div>
+ <div id="ranking"></div>
+ <p class="note">これは回答をもとにしたお遊び診断です。お店の営業状況・空席・最新メニューは予約前に確認してね。</p>
+ <div class="actions"><button class="secondary" id="restart" type="button">もう一度やってみる</button><button class="primary" id="share" type="button">結果をコピー</button></div>
+ <p class="note" id="copied" aria-live="polite"></p>
+</section>
+<div class="footer">MADE FOR A GOOD HOT POT NIGHT ♨</div>
+</main>
+<script>
+const shops=[
+ {name:"ひまり商店",area:"新橋・銀座",kind:"海老しゃぶ",emoji:"🦐",tags:{taste:["light"],main:["sea"],style:["japanese"],mood:["special","classic"]},why:"海老を主役に、ちょっと贅沢なしゃぶしゃぶ気分。"},
+ {name:"博多慶州",area:"銀座",kind:"もつ鍋",emoji:"🥘",tags:{taste:["rich"],main:["meat"],style:["japanese"],mood:["classic","hearty"]},why:"濃厚な旨みと、もつ鍋らしい王道感。"},
+ {name:"裏の山の木の子",area:"恵比寿",kind:"和風火鍋・きのこ中心",emoji:"🍄",tags:{taste:["light","spicy"],main:["veg"],style:["japanese","chinese"],mood:["unique","healthy"]},why:"きのこや野菜をたっぷり楽しむ、個性派の鍋。"},
+ {name:"美神鶏",area:"恵比寿",kind:"水炊き",emoji:"🐓",tags:{taste:["light"],main:["meat"],style:["japanese"],mood:["classic","cozy"]},why:"鶏の旨みをじっくり味わう、やさしい水炊き。"},
+ {name:"躻",area:"日本橋",kind:"牡蠣鍋",emoji:"🦪",tags:{taste:["rich","light"],main:["sea"],style:["japanese"],mood:["special","unique"]},why:"牡蠣好きにはたまらない、海鮮が主役の鍋。"},
+ {name:"青天",area:"湯島",kind:"鴨鍋",emoji:"🦆",tags:{taste:["rich","light"],main:["meat"],style:["japanese"],mood:["special","unique"]},why:"鴨の旨みを楽しむ、少し大人っぽい選択。"},
+ {name:"三茶貝介",area:"三軒茶屋",kind:"痛風鍋",emoji:"🦀",tags:{taste:["rich"],main:["sea"],style:["japanese"],mood:["special","hearty"]},why:"海鮮を豪快に楽しむ、インパクト重視の一鍋。"},
+ {name:"百菜百味",area:"銀座",kind:"本格火鍋",emoji:"🌶️",tags:{taste:["spicy","rich"],main:["mixed"],style:["chinese"],mood:["adventure","hearty"]},why:"スパイスや辛さを楽しむ、本格中華火鍋。"},
+ {name:"鶏だしおでんさもん",area:"中目黒",kind:"鶏だしおでん",emoji:"🍢",tags:{taste:["light"],main:["veg","meat"],style:["japanese"],mood:["cozy","classic"]},why:"鍋とは少し違うけれど、出汁を楽しむほっとする選択。"},
+ {name:"一石三鳥 韓邸",area:"新橋",kind:"タッカンマリ",emoji:"🍗",tags:{taste:["light"],main:["meat"],style:["korean"],mood:["cozy","special"]},why:"鶏の旨みたっぷり。韓国気分も味わえるタッカンマリ。"}
+];
+const qs=[
+ {k:"01 / TASTE",title:"今食べたいのは、どんな味？",desc:"まずは直感で。深く考えなくて大丈夫！",key:"taste",opts:[["🍃","あっさり・出汁系","素材やスープの旨みを楽しみたい","light"],["🥢","濃厚・こってり","コクや旨みをしっかり味わいたい","rich"],["🔥","辛い・スパイシー","辛さやスパイスも楽しみたい","spicy"],["🤔","その日の気分！","味は特に決めずに選びたい","any"]]},
+ {k:"02 / MAIN INGREDIENT",title:"鍋の主役、選ぶなら？",desc:"具材の好みで選んでみて。",key:"main",opts:[["🥩","お肉","牛・豚・鶏・鴨・もつなど","meat"],["🦐","海鮮","海老・牡蠣・貝・魚介など","sea"],["🥬","野菜・きのこ","野菜をたっぷり楽しみたい","veg"],["🍲","具だくさん","いろいろ入っている鍋がいい","mixed"]]},
+ {k:"03 / CUISINE",title:"どんな系統が気になる？",desc:"いつもの好みでも、新しい気分でもOK。",key:"style",opts:[["🏮","和食・日本の鍋","出汁や素材を大切にした鍋","japanese"],["🇰🇷","韓国料理","タッカンマリなど韓国系","korean"],["🇨🇳","中華・火鍋","薬膳やスパイスも楽しむ","chinese"],["🌏","どれでも！","おいしそうならジャンルは問わない","any"]]},
+ {k:"04 / MOOD",title:"今夜の食事、どんな気分？",desc:"最後は食事全体の雰囲気で選んでみよう。",key:"mood",opts:[["🍵","ほっとする定番","安心感のある王道のおいしさ","classic"],["🌟","ちょっと特別","いい食材や贅沢感を楽しみたい","special"],["🧭","新しい体験","珍しい鍋や普段と違うもの","unique"],["🎉","豪快・満腹！","ボリュームやインパクト重視","hearty"]]}
+];
+let answers=[],step=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=qs[step];$("stepLabel").textContent=`QUESTION 0${step+1} / 04`;$("stepPct").textContent=`${Math.round((step+1)/4*100)}%`;$("bar").style.width=`${(step+1)/4*100}%`;$("kicker").textContent=q.k;$("question").textContent=q.title;$("description").textContent=q.desc;$("back").style.visibility=step===0?"hidden":"visible";
+ $("options").innerHTML="";
+ q.opts.forEach(o=>{const b=document.createElement("button");b.className="option";b.type="button";b.innerHTML=`<span class="emoji">${o[0]}</span><strong>${o[1]}</strong><small>${o[2]}</small>`;b.onclick=()=>{answers[step]=o[3];if(step<3){step++;render()}else showResult()};$("options").appendChild(b)});
+}
+function scoreShop(s){
+ let score=0;
+ qs.forEach((q,i)=>{const a=answers[i];if(a==="any")score+=0.5;else if(s.tags[q.key].includes(a))score+=3;});
+ return score;
+}
+function showResult(){
+ const ranked=shops.map((s,i)=>({...s,score:scoreShop(s),idx:i})).sort((a,b)=>b.score-a.score||a.idx-b.idx).slice(0,3);
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("ranking").innerHTML=ranked.map((s,i)=>`<div class="result-card"><div class="rank">${i+1}</div><div class="food">${s.emoji}</div><div class="info"><strong>${s.name}</strong><div class="meta">${s.area}　·　${s.kind}</div><div class="why">${s.why}</div></div></div>`).join("");
+ const summary=ranked.map((s,i)=>`${i+1}位 ${s.name}（${s.area}・${s.kind}）`).join("\n");
+ $("share").onclick=async()=>{const txt="鍋さがし診断の結果🍲\n"+summary;try{await navigator.clipboard.writeText(txt);$("copied").textContent="結果をコピーしたよ！LINEに貼り付けてね。"}catch(e){$("copied").textContent=txt}};
+}
+$("start").onclick=()=>{$("startScreen").classList.add("hidden");$("quiz").classList.remove("hidden");step=0;answers=[];render()};
+$("back").onclick=()=>{if(step>0){step--;answers=answers.slice(0,step);render()}};
+$("restart").onclick=()=>{answers=[];step=0;$("result").classList.add("hidden");$("quiz").classList.add("hidden");$("startScreen").classList.remove("hidden");$("copied").textContent="";render()};
+render();
+</script>
+</body></html>
